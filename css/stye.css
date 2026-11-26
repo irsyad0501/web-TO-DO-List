@@ -1,0 +1,145 @@
+:root {
+  --primary-blue: #4376FE;
+  --accent-green: #20C997;
+  --bg-color: #FAFBFC; /* Warna abu-abu sangat terang untuk panel kanan */
+  --surface-white: #FFFFFF;
+  --text-dark: #1E293B;
+  --text-light: #64748B;
+  --border-color: #E2E8F0;
+  
+  --high-bg: #FFE4E6; --high-text: #E11D48;
+  --med-bg: #FEF3C7; --med-text: #D97706;
+  --low-bg: #D1FAE5; --low-text: #059669;
+}
+
+/* Reset margin & padding body agar menempel di ujung layar */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--surface-white);
+  color: var(--text-dark);
+  overflow: hidden; /* Mencegah scroll di seluruh halaman */
+}
+
+/* Membuat grid memenuhi 100% lebar dan tinggi layar (Full Page) */
+.container {
+  display: grid;
+  grid-template-columns: 240px 1fr 320px;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Sidebar di kiri */
+.sidebar {
+  border-right: 1px solid var(--border-color);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-white);
+}
+
+.logo { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; font-weight: 700; color: var(--primary-blue); font-size: 20px;}
+.logo-icon { width: 24px; height: 24px; background: var(--primary-blue); border-radius: 6px; }
+.menu { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+.menu-item { text-decoration: none; color: var(--text-light); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.menu-item.active { background: var(--primary-blue); color: white; }
+.user-profile { display: flex; align-items: center; gap: 12px; margin-top: auto; font-weight: 600; }
+.avatar { width: 40px; height: 40px; background: #E2E8F0; border-radius: 50%; }
+
+/* Main Content (Tengah) - Bisa di-scroll sendiri jika konten penuh */
+.task-content { 
+  padding: 40px; 
+  overflow-y: auto; 
+  background-color: var(--surface-white);
+}
+
+.task-header h1 { font-size: 28px; margin-bottom: 4px; }
+.task-header p { color: var(--text-light); font-size: 14px; margin-bottom: 32px; }
+
+.task-input-area {
+  display: flex; gap: 12px; margin-bottom: 32px;
+  background: var(--surface-white); padding: 12px;
+  border: 1px solid var(--border-color); border-radius: 8px;
+}
+.task-input-area input, .task-input-area select {
+  border: none; outline: none; font-family: inherit; font-size: 14px;
+}
+#taskInput { flex-grow: 1; }
+#dateInput { width: 120px; }
+#addTaskBtn { 
+  background: var(--primary-blue); color: white; border: none; 
+  padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600;
+}
+
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.section-title { font-size: 16px; color: var(--text-light); margin: 40px 0 16px; }
+
+.task-item {
+  display: flex; align-items: center; padding: 16px 20px;
+  border: 1px solid var(--border-color); border-radius: 8px; gap: 16px;
+}
+.task-item.completed .task-title { text-decoration: line-through; color: var(--text-light); }
+.task-title { flex-grow: 1; font-weight: 500; }
+.task-date { color: var(--text-light); font-size: 14px; }
+.task-priority { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.priority-High { background: var(--high-bg); color: var(--high-text); }
+.priority-Medium { background: var(--med-bg); color: var(--med-text); }
+.priority-Low { background: var(--low-bg); color: var(--low-text); }
+.delete-btn { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 16px; }
+
+/* Widgets (Kanan) */
+.widgets-panel { 
+  border-left: 1px solid var(--border-color); 
+  padding: 32px; 
+  background: var(--bg-color); /* Latar panel kanan sedikit lebih gelap (abu-abu) untuk kontras */
+  overflow-y: auto;
+}
+.widget { background: var(--surface-white); padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 24px; }
+.widget h3 { font-size: 16px; margin-bottom: 20px; text-align: center; }
+
+.progress-circle { position: relative; width: 140px; margin: 0 auto; }
+.circular-chart { display: block; margin: 0 auto; max-width: 100%; max-height: 250px; }
+.circle-bg { fill: none; stroke: var(--border-color); stroke-width: 2.5; }
+.circle { fill: none; stroke: var(--primary-blue); stroke-width: 2.5; stroke-linecap: round; transition: stroke-dasharray 0.5s ease; }
+.progress-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; font-size: 28px; font-weight: 700; color: var(--primary-blue); }
+.progress-text span { font-size: 13px; color: var(--text-light); font-weight: 500; }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* Membagi wadah menjadi 7 kolom sama besar */
+  gap: 10px 0; /* Memberi jarak vertikal antar baris, jarak horizontal 0 */
+  justify-items: center; /* Memastikan setiap angka berada tepat di tengah kolomnya */
+  align-items: center;
+  width: 100%; /* Memastikan grid memenuhi lebar kartu */
+}
+.active-date { background: var(--primary-blue); color: white; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; margin: 0 auto; font-weight: 600;}
+
+/* Pastikan tag span di dalam calendar-grid posisinya relatif */
+.calendar-grid span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto;
+}
+
+/* Penanda titik di bawah tanggal yang ada tugasnya */
+.has-task::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-green); /* Gunakan warna hijau aksen */
+  border-radius: 50%;
+}
+
+/* Jika kebetulan hari itu sedang dipilih (active-date) dan ada tugasnya, ubah warna titiknya agar terlihat di atas latar biru */
+.active-date.has-task::after {
+  background-color: white; 
+}

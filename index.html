@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Dashboard - Full Page</title>
+  <link rel="stylesheet" href="./css/stye.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <container class="container">
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>TO-DO List</h2>
+      </div>
+      <nav class="menu">
+        <a href="#" class="menu-item active">Dashboard</a>
+        <a href="#" class="menu-item">Settings</a>
+      </nav>
+      <div class="user-profile">
+        <div class="avatar"></div>
+        <span>A Irsyad</span>
+      </div>
+    </aside>
+
+    <main class="task-content">
+      <header class="task-header">
+        <h1>My Tasks</h1>
+        <p>Date: Wednesday, Nov 18</p>
+      </header>
+      
+      <div class="task-input-area">
+        <input type="text" id="taskInput" placeholder="+ Add a new task...">
+        <input type="date" id="dateInput" placeholder="Due Date (e.g. Oct 26)">
+        <select id="priorityInput">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+        <button id="addTaskBtn">Add Task</button>
+      </div>
+
+      <div class="task-list-container">
+        <ul id="activeTasks" class="task-list"></ul>
+        
+        <h3 class="section-title">Checked off Tasks</h3>
+        <ul id="completedTasks" class="task-list"></ul>
+      </div>
+    </main>
+
+    <!-- Kolom 3: Widgets -->
+    <aside class="widgets-panel">
+      <div class="widget progress-widget">
+        <h3>Progress Overview</h3>
+        <div class="progress-circle">
+          <svg viewBox="0 0 36 36" class="circular-chart">
+            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="circle" id="progressCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          </svg>
+          <div class="progress-text" id="progressText">0%<br><span>Done</span></div>
+        </div>
+      </div>
+      
+      <div class="widget calendar-widget">
+        <h3 id="calendarMonthYear">Calendar</h3>
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- Tanggal akan di-generate oleh JavaScript di sini -->
+        </div>
+      </div>
+      </div>
+    </aside>
+  </div>
+  <script src="./js/script.js"></script>
+</body>
+</html>
